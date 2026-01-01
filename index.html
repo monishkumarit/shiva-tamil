@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panniru Thirumurai: The Modern Bridge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Arima:wght@400;700&family=Mukta+Malar:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* CSS Custom Properties for Blue/Indigo Theme */
+    :root {
+      /* Backgrounds */
+      --bg-primary: #0F0A1F;
+      --bg-secondary: #1A1230;
+      --bg-tertiary: #231845;
+      --bg-accent: #2D1B69;
+
+      /* Accent Colors (Cyan/Blue) */
+      --accent-primary: #00D4FF;
+      --accent-secondary: #4EEBF9;
+      --accent-glow: #00F5FF;
+      --accent-soft: #7B68EE;
+
+      /* Text Colors */
+      --text-primary: #FFFFFF;
+      --text-secondary: #B0B0D1;
+      --text-muted: #6B6B8D;
+      --text-accent: #00D4FF;
+
+      /* Borders */
+      --border-subtle: rgba(123, 104, 238, 0.2);
+      --border-accent: rgba(0, 212, 255, 0.3);
+      --border-glow: rgba(0, 212, 255, 0.5);
+    }
+
+    body {
+      font-family: 'Inter', 'Mukta Malar', sans-serif;
+      /* Base dark gradient background */
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* 
+     * Glassy Glowing Om Background Implementation
+     * Matches the high-quality 3D reference design with centered multi-color glow.
+     * Uses mix-blend-mode: screen to remove the black background of the render.
+     */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      /* Final high-quality glassy glowing Om image */
+      background-image: url('/background-image/ohm-final.png');
+
+      /* Professional centered settings */
+      background-repeat: no-repeat;
+      background-position: center 50%;
+      background-attachment: fixed;
+      background-size: contain;
+
+      /* Blend mode makes the black background of the image transparent */
+      mix-blend-mode: screen;
+
+      /* Refined visibility for a professional glassy look */
+      opacity: 0.45;
+
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ambient lighting focused on the center symbol */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ensure ALL content is above the background layers */
+    body>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tamil-font {
+      font-family: 'Mukta Malar', sans-serif;
+    }
+
+    /* Glow effect for accent elements */
+    .glow {
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+
+    /* Glass morphism effect */
+    .glass {
+      background: rgba(35, 24, 69, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Gradient button */
+    .btn-gradient {
+      background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-soft) 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-soft);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    /* Animations */
+    @keyframes glow-pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+      }
+    }
+
+    .animate-glow {
+      animation: glow-pulse 2s ease-in-out infinite;
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

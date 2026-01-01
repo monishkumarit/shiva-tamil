@@ -1,0 +1,7 @@
+{
+  "name": "Panniru Thirumurai: The Modern Bridge",
+  "description": "Preserving the Sacred, Explaining the Divine: An AI-powered platform to explore and understand the profound wisdom of the 12 Thirumurais.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
